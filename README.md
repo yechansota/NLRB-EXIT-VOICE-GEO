@@ -1,1 +1,212 @@
-# Exit_Voice_Mechanism
+# NLRB Exit-Voice — Where Employees Fight Instead of Flee
+ 
+**When the labor market freezes, employees don't just stay — they organize. This project traces *where* that pattern shows up most sharply, using 12 years of NLRB case data (2013–2025).**
+
+---
+ 
+## Motivation — HR's Red Flag Means Something Different in Labor Relations
+ 
+To an HR practitioner, **spiking turnover** is an obvious red flag. People leaving means recruiting costs, training costs, organizational churn. But from a **Labor Relations perspective, the opposite situation can be more dangerous** — when turnover is *abnormally low*.
+ 
+When employees are dissatisfied, they have two basic paths: **leave (Exit), or stay and speak up (Voice).** This is the classic framework from economist Albert. Hirschman's 1970 book *Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States* (Harvard University Press). Hirschman defined Voice as any attempt "to change, rather than to escape from" an objectionable state of affairs — whether through individual complaint or collective action. So what happens when the Exit door closes? In an era when AI and automation shrink job openings and switching jobs gets harder, employees don't simply give up — **they stay and organize.** They gather coworkers, form groups, and build unions to confront their employer.
+ 
+Can this hypothesis be tested with data? If it holds, then **as the labor market freezes and employees "can't leave" (quit rates fall), charges of anti-union discrimination — firings, discipline, or transfers triggered by union activity, violations of Section 8(a)(3) of the National Labor Relations Act — should rise.**
+ 
+**The main project confirmed this pattern at the national level** (correlation r = −0.564, a strong negative relationship). As quit rates fell, the share of discrimination charges climbed.
+ 
+But national averages hide a lot. Any practitioner would naturally push one level deeper. Where in the country does this effect hit hardest? Does the pattern change between states with and without **Right-to-Work laws** — the single most consequential fault line in U.S. labor policy, which bans mandatory union membership? Are large workplaces or small ones more sensitive to labor-market shifts? And does the labor market shape not just *when* a charge gets filed, but *how the case ends* — settlement versus withdrawal?
+ 
+This project answers those four questions by joining the same NLRB data (266,608 cases, 2013–2025) with state identifiers, workplace size, and case-outcome variables.
+ 
+---
+ 
+## Key Results at a Glance
+ 
+The "quits fall → discrimination charges rise" pattern is **far from uniform across the country.** Five findings, in story order:
+ 
+1. **Where is it strongest?** → 9 of the 10 states with the strongest effect are **non-Right-to-Work states.** California, Pennsylvania, and New York lead.
+2. **Why the split?** → **Right-to-Work is the fault line.** In RTW states, where union organizing is harder, the same labor-market signal carries roughly **half** the effect.
+3. **The decisive case: the South** → 14 of 17 Southern states are RTW — and the South is exactly where the effect is **weakest** (regional average about half the rest of the country).
+4. **Which workplaces?** → **Small-to-medium establishments (21–500 employees)** are the most sensitive. The effect fades at both extremes.
+5. **How cases end** → When the labor market is tight, discrimination cases **settle more often** — a sign that employees with somewhere to go push their cases further. (This effect is real but small.)
+**The practical takeaway:** low turnover doesn't automatically mean "engaged workforce." It can mean employees who can't leave are preparing to organize — especially in **non-RTW states, in workplaces of 21–500 people.**
+ 
+---
+ 
+## Findings
+ 
+### Finding 1 — Where It's Strongest: The State Map
+ 
+![H1](figures/h1_state_heterogeneity.png)
+ 
+Across the 53 analyzable jurisdictions (50 states + DC + Puerto Rico + the Virgin Islands), **41 show the "quits fall → discrimination charges rise" pattern**, and in 25 of them the relationship is statistically clear. In the chart above, the picture jumps out: **navy bars (non-RTW states) cluster on the left (strong effects), while gold bars (RTW states) scatter to the right (weak or reversed).**
+ 
+Narrowing to the **Top 10 states** makes the pattern even sharper. (All ten are high-volume states with at least 2,500 cases each, so none suffer the statistical noise that plagues small-sample states.)
+ 
+![H1b](figures/h1b_top10_states.png)
+ 
+| Rank | State | Effect (r) | RTW status |
+|------|-------|------|-----|
+| 1 | California (CA) | −0.408 | Non-RTW |
+| 2 | Pennsylvania (PA) | −0.387 | Non-RTW |
+| 3 | New York (NY) | −0.378 | Non-RTW |
+| 4 | New Jersey (NJ) | −0.298 | Non-RTW |
+| 5 | Puerto Rico (PR) | −0.298 | Non-RTW |
+| 6 | Ohio (OH) | −0.279 | Non-RTW |
+| 7 | Massachusetts (MA) | −0.267 | Non-RTW |
+| 8 | Michigan (MI) | −0.255 | RTW |
+| 9 | Oregon (OR) | −0.253 | Non-RTW |
+| 10 | Minnesota (MN) | −0.243 | Non-RTW |
+ 
+**Nine of the Top 10 are non-RTW states, and together these ten hold 46% of all CA cases (unfair labor practice charges against employers).** The lone RTW state on the list — Michigan — was Right-to-Work only from 2013 to 2024 (repealed in 2024) and carries a powerful auto-union tradition (UAW), making it an atypical case.
+ 
+This Top 10 ranking is a pattern seen by eye, not a formal test. The real evidence for *why* the effect concentrates in non-RTW states comes in the next finding.
+ 
+At the other end, states where the pattern is weak or reversed are overwhelmingly RTW jurisdictions (South Dakota, Arkansas, Georgia, Louisiana, and others). None of those "reversed" signals is statistically meaningful, and most come from small-sample states — best read as noise, not as evidence of a genuine opposite effect.
+ 
+### Finding 2 — Why the Split: Right-to-Work Is the Fault Line
+ 
+![H2](figures/h2_rtw_comparison.png)
+ 
+This finding formally tests what Finding 1 suggested by eye. We split the country into 27 RTW states and 27 non-RTW states and compared them directly.
+ 
+The conclusion is clear — **in non-RTW states, where union organizing is unrestricted, the effect is roughly twice as strong.**
+ 
+| Group | Effect (r) | Reading |
+|-------|---------------|------|
+| **Non-RTW states** (27) | **−0.605** | Labor-market signal translates strongly into discrimination charges |
+| **RTW states** (27) | **−0.330** | Same signal, about half the effect |
+ 
+The difference is statistically solid (interaction test, p = 0.002). In plain terms: **when quit rates drop by the same 1 percentage point, discrimination charges respond about 2.5 times more strongly in non-RTW states.**
+ 
+Why? In RTW states, mandatory union membership is banned, which makes organizing structurally harder. The "can't leave, so organize" mechanism requires that organizing be a viable path — and RTW narrows that path. This is the sturdiest finding in the project.
+ 
+> **Practitioner note:** if your HR/ER team covers workplaces in both RTW and non-RTW states, the same national quit-rate indicator deserves roughly twice the weight for your non-RTW locations.
+ 
+### Finding 3 — The Decisive Case: Weakest in the South
+ 
+![H5](figures/h5_southern_states.png)
+ 
+If Right-to-Work is the fault line, then the effect should be weakest wherever RTW is most concentrated. The test case is the **U.S. South** — a region dense with manufacturing, automotive, and logistics operations, and strategically critical for labor relations.
+ 
+Of the 17 Southern states, **14 are RTW** (only Maryland, Delaware, and DC are not). And as predicted, **the South is where this effect is weakest.**
+ 
+| Group | States showing the pattern | Average effect |
+|-------|------------------|----------------|
+| **17 Southern states** | 11 (65%) | **−0.066** (weak) |
+| 36 non-Southern states | 30 (83%) | **−0.149** (more than double) |
+ 
+The South's average effect is less than half the rest of the country's — confirming the RTW finding at the regional level.
+ 
+The interesting exception is **Maryland**: Southern, but non-RTW, and its effect ranks among the strongest in the South (−0.234) — exactly matching the pattern of non-RTW states elsewhere. That's a clue the weakness is about "being RTW," not "being Southern."
+ 
+> **For Southeast practitioners:** operations in Texas, Florida, North Carolina, Tennessee, Kentucky, and Virginia still respond meaningfully to national quit-rate shifts. In Alabama, Georgia, Arkansas, Louisiana, Mississippi, and West Virginia, national macro indicators carry much less signal — *local* indicators (industry-specific organizing activity, individual employer practices) are far more informative there.
+ 
+### Finding 4 — Which Workplaces: Small-to-Medium Are Most Sensitive
+ 
+![H3](figures/h3_workplace_size.png)
+ 
+Split by establishment size, an intriguing **inverted-U pattern** emerges — the effect peaks in the **middle**, not at either extreme.
+ 
+| Workplace size | Effect (r) |
+|-------------|---------------|
+| Micro (≤20 employees) | −0.352 |
+| **Small (21–100)** | **−0.505** (strongest) |
+| **Medium (101–500)** | **−0.524** (strongest) |
+| Large (501–2,000) | −0.309 |
+| Very Large (>2,000) | −0.262 |
+ 
+Why does the middle react most? These interpretations weren't directly tested, but they're plausible:
+- **Very small workplaces** offer no anonymity — fear of retaliation suppresses filing.
+- **Small-to-medium workplaces** are the organizing "sweet spot," where an NLRB charge is the natural next step.
+- **Very large workplaces** already have HR and union channels that absorb conflict before it becomes a formal charge.
+> **Practitioner note:** organizations running locations of roughly 100–500 employees should treat the national quit-rate signal as most actionable.
+ 
+### Finding 5 — How Cases End: With Somewhere to Go, Employees Push Further
+ 
+![H4](figures/h4_case_outcomes.png)
+ 
+Finally, does the labor market shape not just *whether* charges get filed, but *how they end*? Analyzing 53,953 closed discrimination cases:
+ 
+| Case outcome | When the labor market is tight |
+|-------------|---------------------|
+| **Settlement (favors the worker)** | **Rises** ↑ |
+| Withdrawal (usually unfavorable to the worker) | Falls ↓ |
+| Dismissal (no merit found) | No change |
+ 
+**When the labor market tightens, more cases end in settlement.** An employee with somewhere else to go has bargaining power — and pushes the case through rather than dropping it. This matches the hypothesis exactly: Exit options make Voice stronger.
+ 
+> **But this effect is small.** Labor-market conditions explain only about 3% of the variation in settlement rates. It's a real signal, not a dominant driver. This analysis also faces a timing issue (an average of 8 months passes between filing and closure), so we ran additional checks: the settlement result survived, but the withdrawal result did not and should be treated as suggestive only. (See the timing robustness section in the technical appendix.)
+ 
+---
+ 
+## Limitations and Future Work
+ 
+This analysis has honest limitations worth knowing before applying it to real decisions.
+ 
+- **On the "isn't this just a recession effect?" objection.** Labor-market weakness moving together with discrimination charges admits two readings — (1) employees who can't exit switch to voice (this project's hypothesis), or (2) a downturn simply drags both at once (fewer quits + more charges). **Fully separating these is future work.** But there's one clue already in hand: if it were purely a macro-economic effect, a recession hits every state alike, so RTW and non-RTW states should look the same. They don't — the effect is clearly stronger in non-RTW states (Finding 2). The RTW finding is thus a **partial rebuttal** of the pure-recession story. A full causal proof requires further research.
+- **This analysis shows *where* the effect is strong; it does not prove RTW is the *cause*.** RTW and non-RTW states differ systematically — industry mix (RTW states skew manufacturing/logistics), union density, demographics. Those differences could explain part of the pattern.
+- **The workplace-size interpretations are hypotheses.** The "why the middle reacts most" story in Finding 4 is a plausible reading of the pattern, not something directly tested.
+- **National vs. state labor-market signals.** This analysis links the *national* quit rate to *state-level* outcomes, because state-level quit data only exists from 2021 — too short for a 12-year analysis. State differences may therefore mix "different responses to the national signal" with "how decoupled each state's labor market is from the national one."
+- **Reversed-direction states are mostly noise.** A few states (Wyoming, the Virgin Islands, and others) show the opposite pattern, but their case counts are tiny (Wyoming: 197 cases in the analysis window), making it impossible to distinguish a real reverse effect from chance. They're excluded from interpretation.
+---
+ 
+## Prior and Companion Projects
+ 
+This project is part of a three-part research program:
+ 
+1. **[Main: National Exit-Voice analysis](https://github.com/yechansota/nlrb-exit-voice-analysis)** — establishes the national pattern (r = −0.564). *Does the mechanism operate?* → Yes.
+2. **This project: Geographic, policy, and size analysis** — *Where and under what conditions is it strongest?* → Non-RTW states, small-to-medium workplaces; weak in the South.
+3. **[Companion: The Discharge Signal](https://github.com/yechansota/nlrb-exit-voice-discharge)** — *Which form of discrimination drives the effect?* → Discharge (termination), the single strongest signal in the program (r = −0.621).
+---
+ 
+## Technical Appendix
+ 
+Full methodology — statistical tests, robustness checks, multiple-testing corrections — is summarized here; the analysis scripts contain complete detail.
+ 
+- **Data:** NLRB Cases & Decisions, 266,608 cases (CA/CB/RC subtypes, 2013–2025) + FRED national quits rate (JTSQUR) and unemployment rate (UNRATE). Each analysis uses only the valid cases it requires.
+- **Valid sub-samples by analysis:** state-level 175,623 cases (within the analysis window, in states with ≥60 months of data; no cases are missing a state identifier) / workplace size 189,657 (valid employee count 1–500,000) / case outcomes 53,953 (closed discrimination cases) / Southern subset 46,223.
+- **Southern definition (U.S. Census Bureau South Region, 17 jurisdictions):** 14 RTW (AL, AR, FL, GA, KY, LA, MS, NC, OK, SC, TN, TX, VA, WV) + 3 non-RTW (DC, DE, MD).
+- **Methods:** monthly time-series correlations plus interaction regression with Newey-West (HAC) standard errors to handle autocorrelation. The RTW interaction coefficient is β = +3.78 (SE 1.22, p = 0.002); non-RTW slope −6.27, RTW slope −2.49.
+- **Case-outcome timing robustness:** because cases take a mean of 8.0 months (median 3.3) from filing to closure, outcome correlations were re-run under three timing specifications (quits at filing, at closure, at midpoint). The settlement result is robust (+0.180 filing / +0.178 closure); the withdrawal result is not (−0.161 filing / +0.039 closure) and is reported as suggestive only. A dismissal-at-closure pattern (−0.253, p = 0.002) appears only under the closure specification and is flagged as exploratory.
+- **Effect sizes:** the settlement correlation (r = +0.180) corresponds to R² ≈ 0.03 — statistically significant but small.
+- **Multiple testing:** this project runs roughly 80 statistical tests, on top of ~105 in the main project and ~25 in the Discharge project (~210 combined). Under strict Bonferroni correction (p < 0.00024), the confirmatory findings survive: top state effects (CA, PA, NY all p < 10⁻⁴) and workplace-size effects (all p < 0.005); the RTW interaction (p = 0.002) passes FDR but not strict Bonferroni. Settlement, withdrawal, and marginal state correlations are treated as exploratory. The headline narrative rests on the confirmatory findings only.
+### Repository structure
+ 
+```
+.
+├── README.md / README_KO.md
+├── requirements.txt
+├── data/
+│   ├── raw/         # combined_panel.csv.gz, JTSQUR.csv, UNRATE.csv
+│   └── processed/   # state_month_panel.csv (built by script 01)
+├── scripts/
+│   ├── 01_geo_analysis.py        # Findings 1-5 + timing robustness
+│   └── 02_visualizations.py      # 6 charts
+├── figures/         # 6 PNG charts
+└── results/         # 6 CSV result tables
+```
+ 
+### Reproducing the analysis
+ 
+```bash
+git clone https://github.com/yechansota/nlrb-exit-voice-geo.git
+cd nlrb-exit-voice-geo
+pip install -r requirements.txt
+python scripts/01_geo_analysis.py
+python scripts/02_visualizations.py
+```
+ 
+### Data sources
+ 
+| Source | Publisher | Access |
+|--------|-----------|--------|
+| NLRB Cases & Decisions | NLRB | [nlrb.gov/search/case](https://www.nlrb.gov/search/case) |
+| Quits Rate (JTSQUR) | FRED | [fred.stlouisfed.org/series/JTSQUR](https://fred.stlouisfed.org/series/JTSQUR) |
+| Unemployment Rate (UNRATE) | FRED | [fred.stlouisfed.org/series/UNRATE](https://fred.stlouisfed.org/series/UNRATE) |
+ 
+---
+ 
+## License
+ 
+Analysis code released under the MIT License. Underlying NLRB data is U.S. government public domain.
