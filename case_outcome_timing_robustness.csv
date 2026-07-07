@@ -1,0 +1,10 @@
+timing,outcome,pearson_r,p_value,n_months
+At Filing,settlement_rate,0.18,0.03165,142
+At Filing,dismissal_rate,0.011,0.90032,142
+At Filing,withdrawal_rate,-0.161,0.05595,142
+At Closure,settlement_rate,0.178,0.03431,142
+At Closure,dismissal_rate,-0.253,0.00243,142
+At Closure,withdrawal_rate,0.039,0.64615,142
+At Midpoint,settlement_rate,0.072,0.39195,142
+At Midpoint,dismissal_rate,-0.052,0.53584,142
+At Midpoint,withdrawal_rate,-0.021,0.8031,142

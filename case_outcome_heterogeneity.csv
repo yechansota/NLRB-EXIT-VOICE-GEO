@@ -1,0 +1,5 @@
+outcome,mean_rate_pct,pearson_r,r_squared,effect_size,p_value,n_months
+settlement_rate,10.04,0.18,0.033,small,0.03176,142
+dismissal_rate,29.05,0.01,0.0,negligible,0.90826,142
+withdrawal_rate,59.66,-0.16,0.026,small,0.05765,142
+compliance_rate,1.24,-0.156,0.024,small,0.06358,142
