@@ -39,13 +39,13 @@ The "quits fall → discrimination charges rise" pattern is **far from uniform a
 
 ### Finding 1 — Where It's Strongest: The State Map
 
-![H1](figures/h1_state_heterogeneity.png)
+<img width="1763" height="2333" alt="h1_state_heterogeneity" src="https://github.com/user-attachments/assets/36c08e82-dfd6-4ad0-8318-8881ceb91ea1" />
 
 Across the 53 analyzable jurisdictions (50 states + DC + Puerto Rico + the Virgin Islands; Guam is excluded for insufficient data), **41 show the "quits fall → discrimination charges rise" pattern**, and in 25 of them the relationship is statistically clear. In the chart above, the picture jumps out: **navy bars (non-RTW states) cluster on the left (strong effects), while gold bars (RTW states) scatter to the right (weak or reversed).**
 
 Narrowing to the **Top 10 states** makes the pattern even sharper. (All ten are high-volume states with at least 2,500 cases each, so none suffer the statistical noise that plagues small-sample states.)
 
-![H1b](figures/h1b_top10_states.png)
+<img width="1656" height="1262" alt="h1b_top10_states" src="https://github.com/user-attachments/assets/fa133074-d774-445f-b4dc-2352c23ad792" />
 
 | Rank | State | Effect (r) | RTW status |
 |------|-------|------|-----|
