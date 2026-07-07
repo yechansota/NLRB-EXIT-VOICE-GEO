@@ -9,7 +9,7 @@
 To an HR practitioner, **spiking turnover** is an obvious red flag. People leaving means recruiting costs, training costs, organizational churn.
 But from a **Labor Relations perspective, the opposite situation can be more dangerous** — when turnover is *abnormally low*.
 
-When employees are dissatisfied, they have two basic paths: **leave (Exit), or stay and speak up (Voice).** This is the classic framework from economist Albert O. Hirschman's 1970 book [*Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States*](https://www.hup.harvard.edu/books/9780674276604) (Harvard University Press). Hirschman defined Voice as any attempt "to change, rather than to escape from" an objectionable state of affairs — whether through individual complaint or collective action. So what happens when the Exit door closes?
+When employees are dissatisfied, they have two basic paths: **leave (Exit), or stay and speak up (Voice).** This is the classic framework from economist Albert O. Hirschman's 1970 book [*Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States*](https://www.hup.harvard.edu/books/9780674276604) (Harvard University Press). Hirschman defined Voice as any attempt "to change, rather than to escape from" an objectionable state of affairs — whether through individual complaint or collective action. So what happens when the Exit door closes? In an era when AI and automation shrink job openings and switching jobs gets harder, employees don't simply give up — **they stay and organize.** They gather coworkers, form groups, and build unions to confront their employer.
 
 Can this hypothesis be tested with data? If it holds, then **as the labor market freezes and employees "can't leave" (quit rates fall), charges of anti-union discrimination — firings, discipline, or transfers triggered by union activity, violations of Section 8(a)(3) of the National Labor Relations Act — should rise.**
 
@@ -39,13 +39,13 @@ The "quits fall → discrimination charges rise" pattern is **far from uniform a
 
 ### Finding 1 — Where It's Strongest: The State Map
 
-<img width="1763" height="2333" alt="h1_state_heterogeneity" src="https://github.com/user-attachments/assets/dc460ca6-c9b3-4833-9faa-94350818068f" />
+![H1](figures/h1_state_heterogeneity.png)
 
 Across the 53 analyzable jurisdictions (50 states + DC + Puerto Rico + the Virgin Islands; Guam is excluded for insufficient data), **41 show the "quits fall → discrimination charges rise" pattern**, and in 25 of them the relationship is statistically clear. In the chart above, the picture jumps out: **navy bars (non-RTW states) cluster on the left (strong effects), while gold bars (RTW states) scatter to the right (weak or reversed).**
 
 Narrowing to the **Top 10 states** makes the pattern even sharper. (All ten are high-volume states with at least 2,500 cases each, so none suffer the statistical noise that plagues small-sample states.)
 
-<img width="1656" height="1262" alt="h1b_top10_states" src="https://github.com/user-attachments/assets/d1f8fc8d-fc6e-4ddd-9ac9-ecdef43bc0df" />
+![H1b](figures/h1b_top10_states.png)
 
 | Rank | State | Effect (r) | RTW status |
 |------|-------|------|-----|
@@ -68,7 +68,7 @@ At the other end, states where the pattern is weak or reversed are overwhelmingl
 
 ### Finding 2 — Why the Split: Right-to-Work Is the Fault Line
 
-<img width="2196" height="1138" alt="h2_rtw_comparison" src="https://github.com/user-attachments/assets/52cf31f7-4cf0-4fb0-8e8b-16604d9f4aa5" />
+<img width="2271" height="1138" alt="h2_rtw_comparison" src="https://github.com/user-attachments/assets/ab4c2f0a-3f39-4498-96c0-709dcfd03dd9" />
 
 This finding formally tests what Finding 1 suggested by eye. Because the NLRB's jurisdiction covers not just the 50 states but also DC and U.S. territories (Guam, Puerto Rico, the Virgin Islands), the data contains 54 jurisdictions in total. We split them into 27 RTW states and 27 non-RTW jurisdictions (23 states plus DC, Guam, Puerto Rico, and the Virgin Islands) and compared the two groups directly. (Note: Guam has a local right-to-work statute, but with only 60 cases — 0.03% of the data — its placement in the non-RTW group has no measurable effect on the results.)
 
@@ -87,7 +87,7 @@ Why? In RTW states, mandatory union membership is banned, which makes organizing
 
 ### Finding 3 — The Decisive Case: Weakest in the South
 
-<img width="1741" height="1509" alt="h5_southern_states" src="https://github.com/user-attachments/assets/d1d76874-08d0-4343-ab28-e170c3e2ae10" />
+<img width="1741" height="1509" alt="h5_southern_states" src="https://github.com/user-attachments/assets/420b7217-1c08-4b17-8068-eeac04847624" />
 
 If Right-to-Work is the fault line, then the effect should be weakest wherever RTW is most concentrated. The test case is the **U.S. South** — a region dense with manufacturing, automotive, and logistics operations, and strategically critical for labor relations.
 
@@ -106,7 +106,7 @@ The interesting exception is **Maryland**: Southern, but non-RTW, and its effect
 
 ### Finding 4 — Which Workplaces: Small-to-Medium Are Most Sensitive
 
-<img width="1849" height="1151" alt="h3_workplace_size" src="https://github.com/user-attachments/assets/df682e81-5e91-463b-8d8d-920d2cb0b431" />
+<img width="1849" height="1151" alt="h3_workplace_size" src="https://github.com/user-attachments/assets/a188a437-fee9-40d8-9717-d681c6ca6630" />
 
 Split by establishment size, an intriguing **inverted-U pattern** emerges — the effect peaks in the **middle**, not at either extreme.
 
@@ -118,16 +118,13 @@ Split by establishment size, an intriguing **inverted-U pattern** emerges — th
 | Large (501–2,000) | −0.309 |
 | Very Large (>2,000) | −0.262 |
 
-Why does the middle react most? These interpretations weren't directly tested, but they're plausible:
-- **Very small workplaces** offer no anonymity — fear of retaliation suppresses filing.
-- **Small-to-medium workplaces** are the organizing "sweet spot," where an NLRB charge is the natural next step.
-- **Very large workplaces** already have HR and union channels that absorb conflict before it becomes a formal charge.
+Why does the middle react most? These interpretations weren't directly tested, but they're plausible: very small workplaces offer no anonymity, so fear of retaliation suppresses filing; very large workplaces already have HR and union channels that absorb conflict before it becomes a formal charge; and small-to-medium workplaces are the organizing "sweet spot" where an NLRB charge is the natural next step. (This is a hypothesis drawn from the pattern — what's certain is the inverted-U itself.)
 
 > **Practitioner note:** organizations running locations of roughly 100–500 employees should treat the national quit-rate signal as most actionable.
 
 ### Finding 5 — How Cases End: With Somewhere to Go, Employees Push Further
 
-![H4](figures/h4_case_outcomes.png)
+<img width="1853" height="1194" alt="h4_case_outcomes" src="https://github.com/user-attachments/assets/bc91e953-47ba-4390-8c84-d03698abb161" />
 
 Finally, does the labor market shape not just *whether* charges get filed, but *how they end*? Analyzing 53,953 closed discrimination cases:
 
@@ -145,11 +142,12 @@ Finally, does the labor market shape not just *whether* charges get filed, but *
 
 ## Limitations and Future Work
 
-- **On the "isn't this just a recession effect?" objection.** Labor-market weakness moving together with discrimination charges admits two readings — (1) employees who can't exit switch to voice (this project's hypothesis), or (2) a downturn simply drags both at once (fewer quits + more charges). **Fully separating these is future work.** But there's one clue already in hand: if it were purely a macro-economic effect, a recession hits every state alike, so RTW and non-RTW states should look the same. They don't — the effect is clearly stronger in non-RTW states (Finding 2). The RTW finding is thus a **partial rebuttal** of the pure-recession story. A full causal proof requires further research.
+This analysis has honest limitations worth knowing before applying it to real decisions.
+
+- **On the "isn't this just a recession effect?" objection.** Labor-market weakness moving together with discrimination charges admits two readings — (1) employees who can't exit switch to voice (this project's hypothesis), or (2) a downturn simply drags both at once (fewer quits + more charges). Two defenses address this. **First,** if it were purely a macro-economic effect, a recession hits every state alike, so RTW and non-RTW states should look the same — yet the effect is clearly stronger in non-RTW states (Finding 2). **Second,** the RTW regression already includes the unemployment rate as a control variable, so the quit-rate effect measured here is a net effect that survives holding unemployment fixed — not something reducible to unemployment swings. Had this been a pure recession effect, the quit-rate coefficient should have vanished once unemployment was controlled; it did not. **That said,** unemployment does not capture every dimension of a downturn, so a full causal separation of the two readings remains future work.
 
 - **This analysis shows *where* the effect is strong; it does not prove RTW is the *cause*.** RTW and non-RTW states differ systematically — industry mix (RTW states skew manufacturing/logistics), union density, demographics. Those differences could explain part of the pattern.
 
-- **The workplace-size interpretations are hypotheses.** The "why the middle reacts most" story in Finding 4 is a plausible reading of the pattern, not something directly tested.
 
 - **National vs. state labor-market signals.** This analysis links the *national* quit rate to *state-level* outcomes, because state-level quit data only exists from 2021 — too short for a 12-year analysis. State differences may therefore mix "different responses to the national signal" with "how decoupled each state's labor market is from the national one."
 
