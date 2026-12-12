@@ -209,7 +209,7 @@ pip install pandas numpy scipy statsmodels matplotlib
 python 02_visualizations.py --results-dir . --figures-dir figures
 ```
 
-**Rerun the full analysis.** Script 01 needs the case-level NLRB file `combined_panel.csv` (266,608 cases, CA/CB/RC, 2013–2025), which is not included in this repository. Build it from NLRB case search exports with `01_data_cleansing.py` in the companion repository [NLRB Case Analysis 2013–2025](https://github.com/yechansota/NLRB_Case_Analysis-2013-2025-), then run:
+**Rerun the full analysis.** Script 01 needs the case-level NLRB file `combined_panel.csv` (266,608 cases, CA/CB/RC, 2013–2025), which is not included in this repository. Build it from NLRB case search exports with `01_data_cleansing.py` in the companion repository [NLRB Case Analysis 2013–2025](https://github.com/yechansota/NLRB_Case_Analysis-2013-2025), then run:
 
 ```bash
 mkdir -p data/raw data/processed results figures
