@@ -8,6 +8,7 @@ authors:
     given-names: Yechan
     alias: Sean Kim
 repository-code: "https://github.com/yechansota/NLRB-EXIT-VOICE-GEO"
+license: MIT
 keywords:
   - NLRB
   - exit-voice
