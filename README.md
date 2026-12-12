@@ -1,4 +1,4 @@
-# NLRB Exit-Voice — Where Employees Fight Instead of Flee
+# When Nobody Can Leave: Labor-Market Slack, Right-to-Work Law, and Employer Retaliation Against Union Activity, 2013-2025
 
 **When the labor market freezes, employees don't just stay — they organize. This project traces *where* that pattern shows up most sharply, using 12 years of NLRB case data (2013–2025).**
 
@@ -159,9 +159,9 @@ This analysis has honest limitations worth knowing before applying it to real de
 
 This project is part of a three-part research program:
 
-1. **[Main: National Exit-Voice analysis](https://github.com/yechansota/nlrb-exit-voice-analysis)** — establishes the national pattern (r = −0.564). *Does the mechanism operate?* → Yes.
+1. **Main: National Exit-Voice analysis** — establishes the national pattern (r = −0.564). *Does the mechanism operate?* → Yes. This national correlation can be reproduced from files in this repository: sum the monthly 8(a)(3) discrimination charges and all CA charges across jurisdictions in `state_month_panel.csv`, take the discrimination share, and correlate it with the national quits rate in `JTSQUR.csv` (December 2013 – September 2025, 142 months).
 2. **This project: Geographic, policy, and size analysis** — *Where and under what conditions is it strongest?* → Non-RTW states, small-to-medium workplaces; weak in the South.
-3. **[Companion: The Discharge Signal](https://github.com/yechansota/nlrb-exit-voice-discharge)** — *Which form of discrimination drives the effect?* → Discharge (termination), the single strongest signal in the program (r = −0.621).
+3. **Companion: The Discharge Signal** — *Which form of discrimination drives the effect?* → Discharge (termination), the single strongest signal in the program (r = −0.621). Its code is not yet public on GitHub.
 
 ---
 
@@ -179,28 +179,44 @@ Full methodology — statistical tests, robustness checks, multiple-testing corr
 
 ### Repository structure
 
+All files sit in the repository root.
+
 ```
 .
-├── README.md / README_KO.md
-├── requirements.txt
-├── data/
-│   ├── raw/         # combined_panel.csv.gz, JTSQUR.csv, UNRATE.csv
-│   └── processed/   # state_month_panel.csv (built by script 01)
-├── scripts/
-│   ├── 01_geo_analysis.py        # Findings 1-5 + timing robustness
-│   └── 02_visualizations.py      # 6 charts
-├── figures/         # 6 PNG charts
-└── results/         # 6 CSV result tables
+├── README.md
+├── CITATION.cff
+├── 01_geo_analysis.py                    # Findings 1-5 + timing robustness
+├── 02_visualizations.py                  # 6 charts
+├── JTSQUR.csv                            # FRED national quits rate
+├── UNRATE.csv                            # FRED unemployment rate
+├── state_month_panel.csv                 # state-month panel built by script 01
+├── state_correlations.csv                # result table, Finding 1
+├── rtw_interaction.csv                   # result table, Finding 2
+├── southern_states.csv                   # result table, Finding 3
+├── workplace_size_heterogeneity.csv      # result table, Finding 4
+├── case_outcome_heterogeneity.csv        # result table, Finding 5
+└── case_outcome_timing_robustness.csv    # result table, timing robustness
 ```
 
 ### Reproducing the analysis
 
+**Redraw the six charts** from the result tables included here:
+
 ```bash
-git clone https://github.com/yechansota/nlrb-exit-voice-geo.git
-cd nlrb-exit-voice-geo
-pip install -r requirements.txt
-python scripts/01_geo_analysis.py
-python scripts/02_visualizations.py
+git clone https://github.com/yechansota/NLRB-EXIT-VOICE-GEO.git
+cd NLRB-EXIT-VOICE-GEO
+pip install pandas numpy scipy statsmodels matplotlib
+python 02_visualizations.py --results-dir . --figures-dir figures
+```
+
+**Rerun the full analysis.** Script 01 needs the case-level NLRB file `combined_panel.csv` (266,608 cases, CA/CB/RC, 2013–2025), which is not included in this repository. Build it from NLRB case search exports with `01_data_cleansing.py` in the companion repository [NLRB Case Analysis 2013–2025](https://github.com/yechansota/NLRB_Case_Analysis-2013-2025-), then run:
+
+```bash
+mkdir -p data/raw data/processed results figures
+gzip -c /path/to/combined_panel.csv > data/raw/combined_panel.csv.gz
+cp JTSQUR.csv UNRATE.csv data/raw/
+python 01_geo_analysis.py --data-dir data --results-dir results
+python 02_visualizations.py --results-dir results --figures-dir figures
 ```
 
 ### References (cited sources)
