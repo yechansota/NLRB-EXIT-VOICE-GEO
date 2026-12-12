@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "NLRB Exit-Voice: Where Employees Fight Instead of Flee"
+abstract: "A geographic extension of exit-voice analysis that examines where falling quit rates coincide with rising NLRB discrimination charges, by state, right-to-work status and workplace size, using NLRB case data from 2013 to 2025."
+authors:
+  - family-names: Kim
+    given-names: Yechan
+    alias: Sean Kim
+repository-code: "https://github.com/yechansota/NLRB-EXIT-VOICE-GEO"
+keywords:
+  - NLRB
+  - exit-voice
+  - quit rates
+  - right-to-work
+  - labor relations

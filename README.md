@@ -31,7 +31,7 @@ The "quits fall → discrimination charges rise" pattern is **far from uniform a
 4. **Which workplaces?** → **Small-to-medium establishments (21–500 employees)** are the most sensitive. The effect fades at both extremes.
 5. **How cases end** → When the labor market is tight, discrimination cases **settle more often** — a sign that employees with somewhere to go push their cases further. (This effect is real but small.)
 
-**The practical takeaway:** low turnover doesn't automatically mean "engaged workforce." It can mean employees who can't leave are preparing to organize — especially in **non-RTW states, in workplaces of 21–500 people.**
+**The practical takeaway:** low turnover doesn't automatically mean "engaged workforce." When quit rates fall, employees who would otherwise leave stay and raise concerns instead, so fair treatment, consistent discipline and legal compliance matter most in exactly those periods — especially in **non-RTW states, in workplaces of 21–500 people.**
 
 ---
 
