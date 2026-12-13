@@ -28,7 +28,8 @@ from scipy import stats
 import statsmodels.api as sm
 
 
-# 27 RTW states as of mid-2024 (Michigan repealed RTW in 2024; we use dominant status during 2013-2025)
+# 27 states treated as RTW: the 26 current RTW states plus Michigan, which was RTW from March 2013
+# to February 2024 (repeal signed March 2023). We use each state's dominant status during 2013-2025.
 RTW_STATES = {
     'AL', 'AZ', 'AR', 'FL', 'GA', 'ID', 'IN', 'IA', 'KS', 'KY',
     'LA', 'MI', 'MS', 'NE', 'NV', 'NC', 'ND', 'OK', 'SC', 'SD',

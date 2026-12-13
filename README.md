@@ -9,7 +9,7 @@
 To an HR practitioner, **spiking turnover** is an obvious red flag. People leaving means recruiting costs, training costs, organizational churn.
 But from a **Labor Relations perspective, the opposite situation can be more dangerous** — when turnover is *abnormally low*.
 
-When employees are dissatisfied, they have two basic paths: **leave (Exit), or stay and speak up (Voice).** This is the classic framework from economist Albert O. Hirschman's 1970 book [*Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States*](https://www.hup.harvard.edu/books/9780674276604) (Harvard University Press). Hirschman defined Voice as any attempt "to change, rather than to escape from" an objectionable state of affairs — whether through individual complaint or collective action. So what happens when the Exit door closes? In an era when AI and automation shrink job openings and switching jobs gets harder, employees don't simply give up — **they stay and organize.** They gather coworkers, form groups, and build unions to confront their employer.
+When employees are dissatisfied, they have two basic paths: **leave (Exit), or stay and speak up (Voice).** This is the classic framework from economist Albert O. Hirschman's 1970 book [*Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States*](https://www.hup.harvard.edu/books/9780674276604) (Harvard University Press). Hirschman defined Voice as any attempt "to change, rather than to escape from" an objectionable state of affairs — whether through individual complaint or collective action. So what happens when the Exit door closes? When automation and slower hiring shrink job openings and switching jobs gets harder, employees don't simply give up — **they stay and organize.** They gather coworkers, form groups, and build unions to confront their employer.
 
 Can this hypothesis be tested with data? If it holds, then **as the labor market freezes and employees "can't leave" (quit rates fall), charges of anti-union discrimination — firings, discipline, or transfers triggered by union activity, violations of Section 8(a)(3) of the National Labor Relations Act — should rise.**
 
@@ -60,7 +60,7 @@ Narrowing to the **Top 10 states** makes the pattern even sharper. (All ten are 
 | 9 | Oregon (OR) | −0.253 | Non-RTW |
 | 10 | Minnesota (MN) | −0.243 | Non-RTW |
 
-**Nine of the Top 10 are non-RTW states, and together these ten hold 46% of all CA cases (unfair labor practice charges against employers).** The lone RTW state on the list — Michigan — was Right-to-Work only from 2013 to 2024 (repealed in 2024) and carries a powerful auto-union tradition (UAW), making it an atypical case.
+**Nine of the Top 10 are non-RTW states, and together these ten hold 46% of all CA cases (unfair labor practice charges against employers).** The lone RTW state on the list — Michigan — was Right-to-Work only from March 2013 to February 2024 (the repeal was signed in March 2023 and took effect in February 2024) and carries a powerful auto-union tradition (UAW), making it an atypical case.
 
 This Top 10 ranking is a pattern seen by eye, not a formal test. The real evidence for *why* the effect concentrates in non-RTW states comes in the next finding.
 
