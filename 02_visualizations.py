@@ -87,7 +87,7 @@ def plot_h1_states(state_df: pd.DataFrame, output: Path) -> None:
     # Legend
     rtw_patch = mpatches.Patch(color=COLORS['gold_dark'], label='Right-to-Work state')
     nrtw_patch = mpatches.Patch(color=COLORS['navy'], label='Non-RTW state')
-    ax.legend(handles=[nrtw_patch, rtw_patch], loc='lower right',
+    ax.legend(handles=[nrtw_patch, rtw_patch], loc='center right',
               fontsize=10, frameon=False)
 
     fig.suptitle("State-Level Exit-Voice Effect, 2013–2025",
@@ -108,9 +108,8 @@ def plot_h1_states(state_df: pd.DataFrame, output: Path) -> None:
 def plot_h1b_top10(state_df: pd.DataFrame, output: Path) -> None:
     """Top 10 states by strongest negative correlation — cleaner headline view.
 
-    Restricting to the Top 10 has a statistical benefit beyond readability: all
-    ten are large states (>=2,500 CA cases), so none suffer the small-denominator
-    instability that affects low-volume states in the full 53-state chart.
+    The footnote reports how many of the ten have at least 2,500 CA cases, because
+    a low-volume state in the list is more exposed to small-denominator noise.
     """
     df = state_df.sort_values('pearson_r').head(10).copy()
     df = df.sort_values('pearson_r', ascending=True).reset_index(drop=True)
@@ -119,6 +118,16 @@ def plot_h1b_top10(state_df: pd.DataFrame, output: Path) -> None:
     top10_cases = int(df['total_ca_cases'].sum())
     all_cases = int(state_df['total_ca_cases'].sum())
     share = top10_cases / all_cases * 100
+    n_large = int((df['total_ca_cases'] >= 2500).sum())
+    n_sig10 = int((df['p_value'] < 0.05).sum())
+    sig_text = 'all 10 significant at p < 0.05' if n_sig10 == 10 else f'{n_sig10} of 10 significant at p < 0.05'
+    small = df[df['total_ca_cases'] < 2500]
+    if n_large == len(df):
+        volume_note = "All Top 10 states have at least 2,500 CA cases, avoiding small-denominator noise."
+    else:
+        names = ", ".join(f"{r.state} ({int(r.total_ca_cases):,} cases)" for r in small.itertuples())
+        volume_note = (f"{n_large} of the 10 have at least 2,500 CA cases; "
+                       f"{names} is low-volume, so its rank is less certain.")
 
     fig, ax = plt.subplots(figsize=(11, 7))
 
@@ -153,13 +162,13 @@ def plot_h1b_top10(state_df: pd.DataFrame, output: Path) -> None:
     fig.suptitle("Top 10 States by Exit-Voice Strength",
                  fontsize=16, fontweight='bold', color=COLORS["ink"], y=0.98)
     fig.text(0.5, 0.915,
-             f"{n_nonrtw} of 10 are non-RTW states  -  all 10 significant at p < 0.05  -  "
+             f"{n_nonrtw} of 10 are non-RTW states  -  {sig_text}  -  "
              f"these states hold {share:.0f}% of all CA cases",
              ha='center', fontsize=10.5, color=COLORS["muted"], style='italic')
 
     fig.text(0.5, 0.01,
              "Descriptive ranking that motivates the formal RTW interaction test (Finding 2). "
-             "All Top 10 states are high-volume, avoiding small-denominator noise.",
+             + volume_note,
              ha='center', fontsize=8.5, color=COLORS["muted"])
 
     fig.subplots_adjust(top=0.86, bottom=0.10)
@@ -212,7 +221,7 @@ def plot_h2_rtw(rtw_df: pd.DataFrame, output: Path) -> None:
     ax2.axvline(0, color=COLORS["hairline"], linewidth=0.8, linestyle='--', zorder=1)
     ax2.set_xlabel("Pearson r: discrimination % vs. quits rate",
                     fontsize=10, labelpad=10, color=COLORS["ink_soft"])
-    ax2.set_xlim(-0.7, 0.1)
+    ax2.set_xlim(-0.8, 0.1)
     ax2.grid(True, axis='x', color=COLORS["hairline"], linewidth=0.5, alpha=0.5, zorder=1)
     ax2.set_title("(b) Raw correlation by RTW status",
                   fontsize=12, fontweight='600', color=COLORS["ink"],
@@ -225,8 +234,11 @@ def plot_h2_rtw(rtw_df: pd.DataFrame, output: Path) -> None:
     fig.text(0.5, 0.90,
              "Exit-Voice mechanism operates more strongly in non-RTW states",
              ha='center', fontsize=10.5, color=COLORS["muted"], style='italic')
+    b3 = float(rtw_df[rtw_df['metric']=='Interaction β3 (quits × RTW)']['value'].iloc[0])
+    p3 = float(rtw_df[rtw_df['metric']=='Interaction β3 (quits × RTW)']['p_value'].iloc[0])
+    weaken = (1 - rtw_slope / nrtw_slope) * 100
     fig.text(0.5, 0.06,
-             f"Interaction quits × RTW: β = +3.78, p = 0.002. RTW weakens the effect by 60%.",
+             f"Interaction quits × RTW: β = {b3:+.2f}, p = {p3:.3f}. RTW weakens the effect by {weaken:.0f}%.",
              ha='center', fontsize=8.5, color=COLORS["muted"])
     fig.text(0.5, 0.025,
              "RTW states (27): AL, AZ, AR, FL, GA, ID, IN, IA, KS, KY, LA, MI, MS, NE, NV, NC, ND, OK, SC, SD, TN, TX, UT, VA, WV, WI, WY. "
@@ -289,7 +301,7 @@ def plot_h3_size(size_df: pd.DataFrame, output: Path) -> None:
     plt.close(fig)
 
 
-def plot_h4_outcomes(out_df: pd.DataFrame, output: Path) -> None:
+def plot_h4_outcomes(out_df: pd.DataFrame, output: Path, n_cases: int = 50727) -> None:
     """Case outcome rates vs labor market tightness."""
     df = out_df.copy()
 
@@ -338,11 +350,11 @@ def plot_h4_outcomes(out_df: pd.DataFrame, output: Path) -> None:
              "Labor Market Tightness Affects How Discrimination Cases Resolve",
              ha='center', fontsize=14, fontweight='bold', color=COLORS["ink"])
     fig.text(0.5, 0.88,
-             "When quits are high, workers push cases to settlement; when quits are low, withdrawals rise",
+             "When quits are high, more cases settle; the other outcomes show no clear link",
              ha='center', fontsize=10.5, color=COLORS["muted"], style='italic')
 
     fig.text(0.5, 0.06,
-             "Sample: 53,953 closed discrimination cases. * p < 0.10.",
+             f"Sample: {n_cases:,} closed discrimination cases filed Dec 2013 – Sep 2025. * p < 0.10.",
              ha='center', fontsize=8.5, color=COLORS["muted"])
     fig.text(0.5, 0.035,
              "Consistent with the Worker Filing Channel of the Exit-Voice mechanism.",
@@ -352,7 +364,7 @@ def plot_h4_outcomes(out_df: pd.DataFrame, output: Path) -> None:
     plt.close(fig)
 
 
-def plot_h5_south(south_df: pd.DataFrame, output: Path) -> None:
+def plot_h5_south(south_df: pd.DataFrame, output: Path, non_south_mean: float = float('nan')) -> None:
     """Southern states only — RTW vs Non-RTW breakdown."""
     df = south_df.sort_values('pearson_r').copy()
 
@@ -403,7 +415,7 @@ def plot_h5_south(south_df: pd.DataFrame, output: Path) -> None:
              ha='center', fontsize=10.5, color=COLORS["muted"], style='italic')
 
     fig.text(0.5, 0.08,
-             f"Mean r in the South = {mean_r:+.3f}, compared to −0.149 in non-southern states.",
+             f"Mean r in the South = {mean_r:+.3f}, compared to {non_south_mean:+.3f} in non-southern states.",
              ha='center', fontsize=8.5, color=COLORS["muted"])
     fig.text(0.5, 0.055,
              f"{n_neg}/{n_total} southern states show negative correlation; only {n_sig} are significant.",
@@ -440,7 +452,8 @@ def main(results_dir: Path, figures_dir: Path) -> None:
     print("  saved h4_case_outcomes.png")
 
     south = pd.read_csv(results_dir / 'southern_states.csv')
-    plot_h5_south(south, figures_dir / 'h5_southern_states.png')
+    non_south_mean = sr[~sr['state'].isin(south['state'])]['pearson_r'].mean()
+    plot_h5_south(south, figures_dir / 'h5_southern_states.png', non_south_mean)
     print("  saved h5_southern_states.png")
 
 

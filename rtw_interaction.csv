@@ -1,11 +1,11 @@
 metric,value,p_value
-"RTW group: r(quits, discrim)",-0.33,6e-05
-"Non-RTW group: r(quits, discrim)",-0.605,0.0
-Non-RTW slope β1,-6.269,0.0
-RTW slope β1+β3,-2.488,
-Interaction β3 (quits × RTW),3.781,0.00186
-RTW main effect β2,-9.49,0.00067
-unrate β,-0.66,0.0
+"RTW group: r(quits, discrim)",-0.321,0.0001
+"Non-RTW group: r(quits, discrim)",-0.598,0.0
+Non-RTW slope β1,-6.076,0.0
+RTW slope β1+β3,-2.33,
+Interaction β3 (quits × RTW),3.746,0.00253
+RTW main effect β2,-9.478,0.00087
+unrate β,-0.649,0.0
 time trend β,-0.059,0.0
-R-squared,0.576,
+R-squared,0.57,
 N (group-months),284.0,

@@ -1,11 +1,13 @@
 """
-01_heterogeneity_analysis.py
+01_geo_analysis.py
 
-Four heterogeneity analyses of the Exit-Voice relationship:
+Heterogeneity analyses of the Exit-Voice relationship:
   Analysis 1: State-level — which states show strongest effect?
   Analysis 2: RTW vs Non-RTW — does state labor policy moderate the effect?
   Analysis 3: Workplace size — does establishment size matter?
   Analysis 4: Case outcome — does labor tightness affect how cases resolve?
+              (plus a timing robustness check)
+  Analysis 5: Southern states (U.S. Census South Region)
 
 Input:  data/raw/combined_panel.csv.gz   (NLRB cases)
         data/raw/JTSQUR.csv              (FRED quits rate)
@@ -16,8 +18,10 @@ Output: data/processed/state_month_panel.csv
         results/rtw_interaction.csv
         results/workplace_size_heterogeneity.csv
         results/case_outcome_heterogeneity.csv
+        results/case_outcome_timing_robustness.csv
+        results/southern_states.csv
 
-Run:    python scripts/01_heterogeneity_analysis.py
+Run:    python 01_geo_analysis.py --data-dir data --results-dir results
 """
 
 import argparse
